@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Регистрация на конференцию</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+
+<div class="container py-5">
+  <div class="row justify-content-center">
+    <div class="col-lg-7 col-md-9">
+      <div class="card shadow-sm border-0 rounded-4">
+        <div class="card-body p-4 p-md-5">
+
+          <h1 class="h4 text-center mb-4">Регистрация на конференцию «TechConf 2025»</h1>
+
+          <form id="registrationForm" novalidate>
+
+            <div class="mb-3">
+              <label for="fullname" class="form-label">ФИО <span class="text-danger">*</span></label>
+              <input type="text" class="form-control" id="fullname" name="fullname"
+                     placeholder="Иванов Иван Иванович">
+              <div class="invalid-feedback" data-error-for="fullname"></div>
+            </div>
+
+            <div class="mb-3">
+              <label for="organization" class="form-label">Организация <span class="text-danger">*</span></label>
+              <input type="text" class="form-control" id="organization" name="organization"
+                     placeholder="ООО «Ромашка»">
+              <div class="invalid-feedback" data-error-for="organization"></div>
+            </div>
+
+            <div class="mb-3">
+              <label for="email" class="form-label">Email <span class="text-danger">*</span></label>
+              <input type="email" class="form-control" id="email" name="email"
+                     placeholder="ivanov@example.com">
+              <div class="invalid-feedback" data-error-for="email"></div>
+            </div>
+
+            <div class="mb-3">
+              <label for="section" class="form-label">Секция <span class="text-danger">*</span></label>
+              <select class="form-select" id="section" name="section">
+                <option value="">— выберите секцию —</option>
+                <option value="web">Веб-разработка</option>
+                <option value="ai">ИИ и машинное обучение</option>
+                <option value="security">Кибербезопасность</option>
+                <option value="devops">DevOps и инфраструктура</option>
+              </select>
+              <div class="invalid-feedback" data-error-for="section"></div>
+            </div>
+
+            <div class="mb-3">
+              <label for="count" class="form-label">Количество участников <span class="text-danger">*</span></label>
+              <input type="number" class="form-control" id="count" name="count"
+                     min="1" max="10" step="1" value="1">
+              <div class="invalid-feedback" data-error-for="count"></div>
+            </div>
+
+            <fieldset class="mb-3">
+              <legend class="form-label fs-6">Пакет участия <span class="text-danger">*</span></legend>
+              <div class="form-check">
+                <input class="form-check-input" type="radio" name="package" id="pkgBasic" value="basic" checked>
+                <label class="form-check-label" for="pkgBasic">Базовый — 5 000 ₽ / чел.</label>
+              </div>
+              <div class="form-check">
+                <input class="form-check-input" type="radio" name="package" id="pkgStandard" value="standard">
+                <label class="form-check-label" for="pkgStandard">Стандартный — 10 000 ₽ / чел.</label>
+              </div>
+              <div class="form-check">
+                <input class="form-check-input" type="radio" name="package" id="pkgVip" value="vip">
+                <label class="form-check-label" for="pkgVip">VIP — 15 000 ₽ / чел.</label>
+              </div>
+              <div class="invalid-feedback d-block" data-error-for="package"></div>
+            </fieldset>
+
+            <div class="form-check mb-4">
+              <input class="form-check-input" type="checkbox" id="transfer" name="transfer">
+              <label class="form-check-label" for="transfer">Нужен трансфер (+500 ₽ за участника)</label>
+            </div>
+
+            <div class="bg-light border rounded-3 p-3 mb-4 small">
+              <div class="d-flex justify-content-between mb-1">
+                <span class="text-muted">Пакет:</span><strong id="sumPackage">Базовый</strong>
+              </div>
+              <div class="d-flex justify-content-between mb-1">
+                <span class="text-muted">Участников:</span><strong id="sumCount">1</strong>
+              </div>
+              <div class="d-flex justify-content-between mb-1">
+                <span class="text-muted">Трансфер:</span><strong id="sumTransfer">нет</strong>
+              </div>
+              <hr class="my-2">
+              <div class="d-flex justify-content-between fs-6">
+                <span>Итого:</span><strong id="sumTotal" class="text-primary">5 000 ₽</strong>
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary w-100">Зарегистрироваться</button>
+          </form>
+
+          <div id="resultCard" class="d-none"></div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
